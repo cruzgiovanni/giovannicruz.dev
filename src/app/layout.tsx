@@ -12,13 +12,15 @@ import { getLocale } from '@/lib/locale'
 
 // One text for every language: terms read the same almost anywhere, so whoever gets the link knows what it is
 const description = 'Software Developer · Portfolio'
+const siteUrl = 'https://giovannicruz.dev'
+const previewVideoUrl = `${siteUrl}/og-video.mp4`
 
 // The preview image is app/opengraph-image.tsx
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
   const ogLocale = (tag: string) => tag.replace('-', '_')
   return {
-    metadataBase: new URL('https://giovannicruz.dev'),
+    metadataBase: new URL(siteUrl),
     title: 'Giovanni Cruz',
     description,
     manifest: '/site.webmanifest',
@@ -31,6 +33,15 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: 'Giovanni Cruz',
       title: 'Giovanni Cruz',
       description,
+      videos: [
+        {
+          url: previewVideoUrl,
+          secureUrl: previewVideoUrl,
+          type: 'video/mp4',
+          width: 1200,
+          height: 630,
+        },
+      ],
       locale: ogLocale(localeTags[locale]),
       alternateLocale: ogLocale(localeTags[locale === 'pt' ? 'en' : 'pt']),
     },
