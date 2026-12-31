@@ -108,7 +108,7 @@ const skillCategories: SkillCategory[] = [
       en: 'Deploying and maintaining production systems',
       pt: 'Publicando e mantendo sistemas em produção',
     },
-    technologies: ['Docker', 'Github Actions', 'AWS', 'Linux', 'Git'],
+    technologies: ['Docker', 'GitHub Actions', 'AWS', 'Linux', 'Git'],
     color: '#f5c2e7',
   },
   {
@@ -147,7 +147,7 @@ const aboutSection: Localized<{
     ],
     signature: '// I code on faith and old blues from the 70s.',
     stats: [
-      { value: yearsInSoftware, label: 'in software development', accent: true },
+      { value: yearsInSoftware, label: 'years in software development', accent: true },
       { value: 'Catholic', label: 'by nature', accent: true },
     ],
   },
@@ -160,7 +160,7 @@ const aboutSection: Localized<{
     ],
     signature: '// Programo movido a fé e a blues antigo dos anos 70.',
     stats: [
-      { value: yearsInSoftware, label: 'em desenvolvimento de software', accent: true },
+      { value: yearsInSoftware, label: 'anos em desenvolvimento de software', accent: true },
       { value: 'Católico', label: 'por natureza', accent: true },
     ],
   },
