@@ -14,7 +14,8 @@ const copy = {
     intro: (name: string) => `I'm **${name}**.`,
     cruztosh:
       'Cruztosh: a portfolio disguised as a machine. Inspired by Mac OS 9, 1999. With my own touch. Navigate the menus. Open the windows. Explore.',
-    editable: 'Every tab here is a Markdown file, and you can edit any of them. Write whatever you like: nothing is saved.',
+    editable:
+      'Every tab here is a Markdown file, and you can edit any of them. Write whatever you like: nobody else sees it, and what you save stays in this browser.',
     about: 'About me',
     quickFacts: 'Quick facts',
     skills: 'Skills',
@@ -32,7 +33,8 @@ const copy = {
     intro: (name: string) => `Sou o **${name}**.`,
     cruztosh:
       'Cruztosh: um portfólio disfarçado de máquina. Inspirado no Mac OS 9, de 1999. Com o meu toque. Navegue pelos menus. Abra as janelas. Explore.',
-    editable: 'Cada aba aqui é um arquivo Markdown, e você pode editar qualquer uma. Escreva o que quiser: nada é salvo.',
+    editable:
+      'Cada aba aqui é um arquivo Markdown, e você pode editar qualquer uma. Escreva o que quiser: ninguém mais vê, e o que você salvar fica só neste navegador.',
     about: 'Sobre mim',
     quickFacts: 'Fatos rápidos',
     skills: 'Stack',
