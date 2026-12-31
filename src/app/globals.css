@@ -3,6 +3,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@custom-variant phone {
+  @media (width < 600px), (pointer: coarse) and (height < 600px) {
+    @slot;
+  }
+}
+
 :root {
   --background: #000000;
   --foreground: #fafafa;

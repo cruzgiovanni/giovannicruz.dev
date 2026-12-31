@@ -4,11 +4,12 @@ import { useCallback, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { heroContent } from '@/data/lp-info'
 import { useLocale } from '@/components/locale-provider'
+import { isPhoneScreen, useIsDesktopScreen } from '@/lib/phone'
 
 const sceneHeight = 'flex-1 min-h-[45svh] md:flex-none md:h-[65vh]'
 
 // Preload Three.js chunk immediately (don't wait for hydration)
-const sceneModule = typeof window !== 'undefined' ? import('./computer-scene-canvas') : null
+const sceneModule = typeof window !== 'undefined' && !isPhoneScreen() ? import('./computer-scene-canvas') : null
 
 const ComputerSceneCanvas = dynamic(
   () =>
@@ -21,6 +22,7 @@ const ComputerSceneCanvas = dynamic(
 export function Hero() {
   const { greeting, role } = heroContent[useLocale()]
   const [sceneReady, setSceneReady] = useState(false)
+  const isDesktopScreen = useIsDesktopScreen()
 
   const onSceneReady = useCallback(() => setSceneReady(true), [])
 
@@ -28,7 +30,7 @@ export function Hero() {
     <section className="bg-background overflow-x-hidden flex flex-col h-[100svh] md:h-auto md:min-h-[100svh]">
       {/* 3D Scene with reveal overlay */}
       <div className={`relative w-full ${sceneHeight} bg-background cursor-grab active:cursor-grabbing border`}>
-        <ComputerSceneCanvas onReadyAction={onSceneReady} />
+        {isDesktopScreen && <ComputerSceneCanvas onReadyAction={onSceneReady} />}
 
         {/* Reveal overlay - two layers for staged dissolve */}
         {/* Layer 1: Grid lines - fade out first */}
