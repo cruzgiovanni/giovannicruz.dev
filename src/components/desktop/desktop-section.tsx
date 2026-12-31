@@ -433,12 +433,17 @@ function MacDesktopIcon({
 }) {
   return (
     <button
-      className="flex flex-col items-center gap-[2px] p-[2px] w-[54px] min-[400px]:w-[68px] md:w-[74px] focus:outline-none"
+      className="flex flex-col items-center gap-[2px] p-[2px] w-[54px] min-[400px]:w-[68px] md:w-[74px] focus-visible:outline-2 focus-visible:outline-white"
       onClick={(e) => {
         e.stopPropagation()
         onSelect()
       }}
       onDoubleClick={onDoubleClick}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter') return
+        e.preventDefault()
+        onDoubleClick()
+      }}
     >
       {/* Icon - darker when selected */}
       <div
