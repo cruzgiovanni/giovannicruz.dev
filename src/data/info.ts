@@ -13,7 +13,7 @@ const hero = {
 
 // Projects stay hidden (ReadMe section and Terminal commands) until there's work worth showing.
 // Set to true to bring them back.
-export const SHOW_PROJECTS = false
+export const SHOW_PROJECTS = true
 
 interface Project {
   number: string
@@ -29,48 +29,20 @@ interface Project {
 const projects: Project[] = [
   {
     number: '01',
-    title: 'giovannicruz.dev - landing page',
-    category: { en: 'My own landing page about my work', pt: 'Minha landing page sobre o meu trabalho' },
+    title: 'Rustnote',
+    category: { en: 'A quick notepad for macOS, written in Rust', pt: 'Bloco de notas rápido para macOS, feito em Rust' },
     year: '2026',
-    tech: 'Next.js • TypeScript • Tailwind CSS • Framer Motion',
-    demo: 'https://giovannicruz.dev',
+    tech: 'Rust • GPUI',
+    repo: 'https://github.com/cruzgiovanni/rustnote',
     type: 'project',
   },
   {
     number: '02',
-    title: { en: 'Piva Insurances', pt: 'Piva Seguros' },
-    category: { en: 'Insurance Management Platform', pt: 'Plataforma de gestão de seguros' },
+    title: { en: 'Insurance platform', pt: 'Plataforma de seguros' },
+    category: { en: 'Internal system in production', pt: 'Sistema interno em produção' },
     year: '2026',
     tech: 'Vite • React • TypeScript • Shadcn UI • Pocketbase',
-    // repo: 'https://github.com/emiliobiasi/pivaseguros',
     type: 'experience',
-  },
-  {
-    number: '03',
-    title: { en: 'Solution Card', pt: 'Solução Card' },
-    category: { en: 'Digital Health Platform', pt: 'Plataforma digital de saúde' },
-    year: '07/2025',
-    tech: 'Next.js • Tailwind CSS • Framer Motion',
-    demo: 'https://solucaocard.com.br/',
-    type: 'project',
-  },
-  {
-    number: '04',
-    title: { en: 'Book SaaS', pt: 'Livro SaaS' },
-    category: { en: 'SaaS with Auth & Subscriptions', pt: 'SaaS com autenticação e assinaturas' },
-    year: '02/2025',
-    tech: 'Next.js • Prisma • Stripe • NextAuth',
-    repo: 'https://github.com/cruzgiovanni/livroSaas',
-    type: 'project',
-  },
-  {
-    number: '05',
-    title: 'Delivery FSW',
-    category: { en: 'Real-time Delivery System', pt: 'Sistema de delivery em tempo real' },
-    year: '02/2025',
-    tech: 'Next.js • Prisma • NeonDB • Stripe',
-    repo: 'https://github.com/cruzgiovanni/fsw-delivery',
-    type: 'project',
   },
 ]
 
@@ -176,6 +148,7 @@ const socialNames: Record<keyof typeof siteConfig.socials, string> = {
   github: 'GitHub',
   linkedin: 'LinkedIn',
   x: 'X',
+  instagram: 'Instagram',
 }
 
 /** The portfolio content, in the given language. */
@@ -202,6 +175,7 @@ export function getInfo(locale: Locale) {
       email: { label: contactLabels[locale].email, value: siteConfig.email },
       location: { label: contactLabels[locale].location, value: siteConfig.location[locale] },
       socials: (Object.keys(socialNames) as (keyof typeof socialNames)[]).map((id) => ({
+        id,
         name: socialNames[id],
         url: siteConfig.socials[id],
       })),

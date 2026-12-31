@@ -4,6 +4,7 @@ export const siteConfig = {
     github: 'https://github.com/cruzgiovanni',
     linkedin: 'https://linkedin.com/in/eugiovannicruz',
     x: 'https://x.com/giovannicrz',
+    instagram: 'https://www.instagram.com/giovannicruz.dev',
   },
 
   // Contact
