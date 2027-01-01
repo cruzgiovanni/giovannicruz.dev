@@ -147,7 +147,7 @@ const contactLabels: Localized<{ email: string; location: string }> = {
 const socialNames: Record<keyof typeof siteConfig.socials, string> = {
   github: 'GitHub',
   linkedin: 'LinkedIn',
-  x: 'X',
+  x: '𝕏',
   instagram: 'Instagram',
 }
 
