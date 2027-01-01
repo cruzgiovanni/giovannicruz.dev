@@ -16,8 +16,8 @@ const SECTIONS = ['about', 'projects', 'skills', 'contact'] as const
 type Section = (typeof SECTIONS)[number]
 
 const copy = {
-  en: { back: 'back', portrait: 'Portrait of Giovanni Cruz', x: 'on X, verified account' },
-  pt: { back: 'voltar', portrait: 'Retrato de Giovanni Cruz', x: 'no X, conta verificada' },
+  en: { back: 'back', portrait: 'Portrait of Giovanni Cruz', x: 'on 𝕏, verified account' },
+  pt: { back: 'voltar', portrait: 'Retrato de Giovanni Cruz', x: 'no 𝕏, conta verificada' },
 }
 
 const icons: Record<Section, ReactNode> = {
